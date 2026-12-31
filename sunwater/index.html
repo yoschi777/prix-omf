@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Vos prix de gros</title>
+<style>
+:root{--rose:#b3366b;--rose2:#fae6ef;--fond:#fdf5f8;--texte:#2b2b2b;--gris:#777;--vert:#1f9d55}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);padding-bottom:120px}
+header{background:var(--rose);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:22px;line-height:1.2}
+header p{margin:6px 0 0;font-size:15px;opacity:.95}
+.barre{height:10px;background:rgba(255,255,255,.35);border-radius:6px;margin-top:12px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width .3s}
+.compte{font-size:14px;margin-top:6px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fond);padding:10px 0 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #f0cfdd}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:2px solid var(--rose);background:#fff;color:var(--rose);border-radius:20px;padding:7px 12px;font-size:15px;font-weight:600;margin-left:8px;line-height:1.15}
+nav button small{display:block;font-size:11.5px;font-weight:500;opacity:.85}
+nav button:last-child{margin-right:8px}
+nav button.actif{background:var(--rose);color:#fff}
+nav button.fini{border-color:var(--vert);color:var(--vert)}
+nav button.fini.actif{background:var(--vert);color:#fff}
+h2{font-size:19px;margin:18px 14px 10px;color:var(--rose)}
+h2 small{color:var(--gris);font-weight:500;font-size:14px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 12px}
+.carte{background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden;border:2px solid transparent;transition:border-color .2s}
+.carte.rempli{border-color:var(--vert)}
+.carte.absent{opacity:.55}
+.photo{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;background:#fff}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
+.num{position:absolute;top:8px;left:8px;background:var(--rose);color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:3px 9px}
+.loupe{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:30px;height:30px;font-size:16px;line-height:30px;text-align:center}
+.ok{position:absolute;top:8px;right:8px;background:var(--vert);color:#fff;border-radius:50%;width:26px;height:26px;font-size:16px;line-height:26px;text-align:center;display:none}
+.carte.rempli .ok{display:block}
+.saisie{display:flex;align-items:center;gap:6px;padding:10px 10px 8px}
+.saisie input{flex:1;min-width:0;font-size:20px;font-weight:700;padding:9px 8px;border:2px solid #f0cfdd;border-radius:10px;text-align:center;color:var(--texte)}
+.saisie input:focus{outline:none;border-color:var(--rose)}
+.saisie span{font-weight:700;color:var(--gris)}
+.choix{display:flex;gap:6px;margin:0 10px 10px}
+.choix button{flex:1;border:0;background:#f4f4f4;color:var(--gris);border-radius:10px;padding:7px 2px;font-size:12.5px;line-height:1.25}
+.carte.dispo .oui{background:var(--vert);color:#fff}
+.carte.absent .non{background:#333;color:#fff}
+.suite{display:block;margin:22px auto 0;border:2px solid var(--rose);background:#fff;color:var(--rose);border-radius:14px;padding:13px 18px;font-size:17px;font-weight:700;width:calc(100% - 24px)}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:6}
+footer button{width:100%;border:0;border-radius:14px;padding:14px;font-size:18px;font-weight:700;color:#fff;background:#25d366}
+footer button:disabled{background:#bbb}
+footer p{margin:6px 0 0;text-align:center;font-size:12.5px;color:var(--gris)}
+footer p a{color:var(--gris)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:10;align-items:center;justify-content:center;flex-direction:column}
+#zoom.ouvert{display:flex}
+#zoom img{max-width:100%;max-height:80vh;background:#fff;border-radius:8px;touch-action:pinch-zoom}
+#zoom p{color:#fff;padding:12px 18px;margin:0;text-align:center;font-size:17px;font-weight:700}
+#zoom .fermer{position:absolute;top:14px;right:14px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:24px}
+.aide{margin:14px 12px 0;background:#fff;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.aide p{margin:8px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vos prix de gros · <span lang="ar" dir="rtl">أسعار الجملة</span></h1>
+  <p>Tapez votre prix de gros sous chaque photo. Appuyez sur une photo pour l'agrandir.</p>
+  <p dir="rtl" lang="ar">اكتب سعر الجملة تحت كل صورة. اضغط على الصورة لتكبيرها.</p>
+  <div class="barre"><i id="prog"></i></div>
+  <div class="compte" id="compte"></div>
+</header>
+<nav id="nav"></nav>
+<div class="aide">✅ Les photos sont rangées en parties d'environ 70. Chaque prix est enregistré tout de suite sur ce téléphone : vous pouvez arrêter et revenir plus tard.<br>📲 Quand vous voulez, le bouton vert ouvre WhatsApp : choisissez notre groupe et envoyez. Il n'envoie que les nouveaux prix.
+<p dir="rtl" lang="ar">✅ الصور مقسّمة إلى أجزاء من حوالي 70 صورة. كل سعر يُحفظ فورًا على هذا الهاتف: يمكنك التوقّف والعودة لاحقًا.<br>📲 متى شئت، يفتح الزر الأخضر واتساب: اختر مجموعتنا وأرسل. يرسل الأسعار الجديدة فقط.</p></div>
+<main id="main"></main>
+<footer><button id="envoyer" disabled></button><p><a href="#" id="tout">Tout renvoyer · إعادة إرسال الكل</a></p></footer>
+<div id="zoom"><button class="fermer" aria-label="Fermer">×</button><img alt=""><p></p></div>
+<script src="produits.js?v=1"></script>
+<script>
+const CLE="prix-sunwater-v1", CLE_P="prix-sunwater-partie", MAXTXT=3500;
+let etat=JSON.parse(localStorage.getItem(CLE)||"{}");
+const main=document.getElementById("main"),nav=document.getElementById("nav");
+const sauver=()=>localStorage.setItem(CLE,JSON.stringify(etat));
+const fait=n=>{const e=etat[n];return !!e&&(e.absent||e.dispo||(e.prix&&+e.prix>0))};
+const ligne=n=>{const e=etat[n];return e.absent?`N°${n} : plus dispo`:(e.prix&&+e.prix>0)?`N°${n} = ${e.prix}`:`N°${n} : dispo`};
+const sig=n=>{const e=etat[n]||{};return e.absent?"x":(e.prix||"")+(e.dispo?"d":"")};
+const NB=PARTIES.length;
+let partie=Math.min(+localStorage.getItem(CLE_P)||0,NB-1);
+PARTIES.forEach((l,i)=>{const b=document.createElement("button"); b.dataset.p=i; b.innerHTML=`Partie ${i+1}<small></small>`; b.onclick=()=>ouvrir(i); nav.appendChild(b);});
+function carte(n){
+  const c=document.createElement("div"); c.className="carte"; c.dataset.n=n;
+  c.innerHTML=`<button class="photo" type="button"><img loading="lazy" decoding="async" src="img/${n}.jpg" alt=""><span class="num">N° ${n}</span><span class="ok">✓</span><span class="loupe">🔍</span></button>
+    <div class="saisie"><input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Prix السعر" aria-label="Prix de gros N° ${n}"><span>DA</span></div>
+    <div class="choix"><button class="oui" type="button">Disponible<br>متوفّر</button><button class="non" type="button">Pas disponible<br>غير متوفّر</button></div>`;
+  const inp=c.querySelector("input"), e0=etat[n]||{}; inp.value=e0.prix||"";
+  inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,6); const e=etat[n]||{}; etat[n]={prix:inp.value,dispo:!!e.dispo,env:e.env}; maj()};
+  c.querySelector(".oui").onclick=()=>{const e=etat[n]||{}; etat[n]={prix:e.absent?"":(e.prix||""),dispo:!e.dispo,env:e.env}; maj()};
+  c.querySelector(".non").onclick=()=>{const e=etat[n]||{}; const a=!e.absent; etat[n]=a?{absent:true,env:e.env}:{env:e.env}; if(a)inp.value=""; maj()};
+  c.querySelector(".photo").onclick=()=>{const z=document.getElementById("zoom");z.querySelector("img").src=`img/${n}.jpg`;z.querySelector("p").textContent="N° "+n;z.classList.add("ouvert")};
+  return c;
+}
+function ouvrir(i){
+  partie=i; localStorage.setItem(CLE_P,i); main.innerHTML="";
+  const l=PARTIES[i], h=document.createElement("h2"); h.innerHTML=`Partie ${i+1} / ${NB} · <span lang="ar" dir="rtl">الجزء ${i+1}</span> <small></small>`; main.appendChild(h);
+  const g=document.createElement("div"); g.className="grille"; l.forEach(n=>g.appendChild(carte(n))); main.appendChild(g);
+  if(i<NB-1){const s=document.createElement("button"); s.className="suite"; s.textContent=`Partie suivante (${i+2}) · الجزء التالي`; s.onclick=()=>{ouvrir(i+1);window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"smooth"})}; main.appendChild(s);}
+  nav.querySelectorAll("button").forEach(b=>b.classList.toggle("actif",+b.dataset.p===i));
+  const b=nav.querySelector(`[data-p="${i}"]`); b&&b.scrollIntoView({inline:"center",block:"nearest"});
+  maj();
+}
+document.querySelector("#zoom .fermer").onclick=()=>document.getElementById("zoom").classList.remove("ouvert");
+document.getElementById("zoom").onclick=e=>{if(e.target.id==="zoom")e.currentTarget.classList.remove("ouvert")};
+const nouveaux=()=>TOUS.filter(n=>fait(n)&&etat[n].env!==sig(n));
+function maj(){
+  sauver();
+  document.querySelectorAll(".carte").forEach(c=>{const e=etat[c.dataset.n]||{};
+    c.classList.toggle("rempli",!!(e.prix&&+e.prix>0)); c.classList.toggle("dispo",!!e.dispo&&!e.absent); c.classList.toggle("absent",!!e.absent);});
+  PARTIES.forEach((l,i)=>{const f=l.filter(fait).length, b=nav.querySelector(`[data-p="${i}"]`);
+    b.querySelector("small").textContent=f+" / "+l.length; b.classList.toggle("fini",f===l.length);
+    if(i===partie){const s=main.querySelector("h2 small"); if(s)s.textContent=f+" / "+l.length;}});
+  const n=TOUS.filter(fait).length;
+  document.getElementById("prog").style.width=(100*n/TOUS.length)+"%";
+  document.getElementById("compte").textContent=n+" / "+TOUS.length+" photos"+(n===TOUS.length?" · merci, c'est fini ! شكرًا":"");
+  const k=nouveaux().length, b=document.getElementById("envoyer"); b.disabled=k===0;
+  b.textContent=(k?`Envoyer ${k} prix sur WhatsApp`:"Rien de nouveau à envoyer")+" · إرسال";
+}
+function envoyer(liste){
+  let txt="Prix de gros Sun water", pris=[];
+  for(const n of liste){const l="\n"+ligne(n); if(txt.length+l.length>MAXTXT)break; txt+=l; pris.push(n);}
+  if(pris.length<liste.length) txt+="\n(suite au prochain envoi)";
+  pris.forEach(n=>etat[n].env=sig(n)); maj();
+  window.location.href="https://wa.me/?text="+encodeURIComponent(txt);
+}
+document.getElementById("envoyer").onclick=()=>envoyer(nouveaux());
+document.getElementById("tout").onclick=e=>{e.preventDefault(); TOUS.forEach(n=>{if(etat[n])delete etat[n].env}); maj();};
+ouvrir(partie);
+</script>
+</body>
+</html>

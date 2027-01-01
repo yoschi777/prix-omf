@@ -60,7 +60,7 @@ footer p a{color:var(--gris)}
 </head>
 <body>
 <header>
-  <h1>Vos prix de gros · <span lang="ar" dir="rtl">أسعار الجملة</span></h1>
+  <h1>Il manque ces prix · <span lang="ar" dir="rtl">الأسعار الناقصة</span></h1>
   <p>Tapez votre prix de gros sous chaque photo. Appuyez sur une photo pour l'agrandir.</p>
   <p dir="rtl" lang="ar">اكتب سعر الجملة تحت كل صورة. اضغط على الصورة لتكبيرها.</p>
   <div class="barre"><i id="prog"></i></div>
@@ -72,9 +72,9 @@ footer p a{color:var(--gris)}
 <main id="main"></main>
 <footer><button id="envoyer" disabled></button><p><a href="#" id="tout">Tout renvoyer · إعادة إرسال الكل</a></p></footer>
 <div id="zoom"><button class="fermer" aria-label="Fermer">×</button><img alt=""><p></p></div>
-<script src="produits.js?v=1"></script>
+<script src="produits.js?v=20270102"></script>
 <script>
-const CLE="prix-sifou-v1", CLE_P="prix-sifou-partie", MAXTXT=3500;
+const CLE="prix-sifou-v1", CLE_P="prix-sifou-partie2", MAXTXT=3500;
 let etat=JSON.parse(localStorage.getItem(CLE)||"{}");
 const main=document.getElementById("main"),nav=document.getElementById("nav");
 const sauver=()=>localStorage.setItem(CLE,JSON.stringify(etat));

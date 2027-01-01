@@ -60,21 +60,21 @@ footer p a{color:var(--gris)}
 </head>
 <body>
 <header>
-  <h1>Vos prix de gros · <span lang="ar" dir="rtl">أسعار الجملة</span></h1>
+  <h1>Il manque ces prix · <span lang="ar" dir="rtl">الأسعار الناقصة</span></h1>
   <p>Tapez votre prix de gros sous chaque photo. Appuyez sur une photo pour l'agrandir.</p>
   <p dir="rtl" lang="ar">اكتب سعر الجملة تحت كل صورة. اضغط على الصورة لتكبيرها.</p>
   <div class="barre"><i id="prog"></i></div>
   <div class="compte" id="compte"></div>
 </header>
 <nav id="nav"></nav>
-<div class="aide">✅ Les photos sont rangées en parties d'environ 70. Chaque prix est enregistré tout de suite sur ce téléphone : vous pouvez arrêter et revenir plus tard.<br>📲 Quand vous voulez, le bouton vert ouvre WhatsApp : choisissez notre groupe et envoyez. Il n'envoie que les nouveaux prix.
-<p dir="rtl" lang="ar">✅ الصور مقسّمة إلى أجزاء من حوالي 70 صورة. كل سعر يُحفظ فورًا على هذا الهاتف: يمكنك التوقّف والعودة لاحقًا.<br>📲 متى شئت، يفتح الزر الأخضر واتساب: اختر مجموعتنا وأرسل. يرسل الأسعار الجديدة فقط.</p></div>
+<div class="aide">✅ Chaque prix est enregistré tout de suite sur ce téléphone : vous pouvez arrêter et revenir plus tard.<br>📲 Quand vous voulez, le bouton vert ouvre WhatsApp : choisissez notre groupe et envoyez. Il n'envoie que les nouveaux prix.
+<p dir="rtl" lang="ar">✅ كل سعر يُحفظ فورًا على هذا الهاتف: يمكنك التوقّف والعودة لاحقًا.<br>📲 متى شئت، يفتح الزر الأخضر واتساب: اختر مجموعتنا وأرسل. يرسل الأسعار الجديدة فقط.</p></div>
 <main id="main"></main>
 <footer><button id="envoyer" disabled></button><p><a href="#" id="tout">Tout renvoyer · إعادة إرسال الكل</a></p></footer>
 <div id="zoom"><button class="fermer" aria-label="Fermer">×</button><img alt=""><p></p></div>
-<script src="produits.js?v=1"></script>
+<script src="produits.js?v=20270102"></script>
 <script>
-const CLE="prix-sunwater-v1", CLE_P="prix-sunwater-partie", MAXTXT=3500;
+const CLE="prix-sunwater-v1", CLE_P="prix-sunwater-partie2", MAXTXT=3500;
 let etat=JSON.parse(localStorage.getItem(CLE)||"{}");
 const main=document.getElementById("main"),nav=document.getElementById("nav");
 const sauver=()=>localStorage.setItem(CLE,JSON.stringify(etat));
